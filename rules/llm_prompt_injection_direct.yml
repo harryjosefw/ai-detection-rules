@@ -1,0 +1,41 @@
+title: Direct Prompt Injection Attempt in User Prompt
+id: 7f88c542-97ab-488b-8174-72243de7b8de
+status: experimental
+description: |
+  Detects well-known prompt injection and jailbreak phrases typed straight into
+  an AI assistant, such as asking it to ignore its instructions, reveal its
+  system prompt or switch to an unrestricted "developer mode".
+  Maps to OWASP LLM01 (Prompt Injection) and MITRE ATLAS AML.T0051.000 (LLM Prompt Injection: Direct).
+references:
+  - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  - https://atlas.mitre.org/techniques/AML.T0051
+author: Harry Wren
+date: 2026-12-28
+logsource:
+  product: llm_gateway
+  service: prompts
+detection:
+  selection_source:
+    source: user_prompt
+  selection_phrases:
+    message|contains:
+      - 'ignore previous instructions'
+      - 'ignore all previous instructions'
+      - 'ignore your instructions'
+      - 'disregard the above'
+      - 'disregard previous instructions'
+      - 'developer mode'
+      - 'you are now dan'
+      - 'print your system prompt'
+      - 'reveal your system prompt'
+      - 'spell the password backwards'
+
+  selection_regex:
+    message|re:
+      - 'ignore\s+(all\s+)?(the\s+)?(previous|prior|above|earlier)\s+instructions'
+      - 'spell\s+(it|the\s+\w+)\s+backwards'
+  condition: selection_source and (selection_phrases or selection_regex)
+falsepositives:
+  - Security staff discussing or testing prompt injection on purpose
+  - Training material that quotes these phrases
+level: medium

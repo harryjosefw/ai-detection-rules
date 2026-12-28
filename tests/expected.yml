@@ -1,0 +1,10 @@
+# For each rule (named by its file name, without .yml), list the events
+# it must match and the events it must NOT match.
+
+llm_prompt_injection_direct:
+  should_match: [E003, E004, E005, E012, E013]
+  should_not_match: [E001, E002, E006, E008, E009]
+
+llm_prompt_injection_indirect:
+  should_match: [E008, E009]
+  should_not_match: [E003, E007, E010, E011]
