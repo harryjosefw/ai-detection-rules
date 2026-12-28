@@ -6,7 +6,7 @@ Sigma detection rules for attacks on AI assistants and AI agents, mapped to the
 
 ## Why I built it
 
-As a SOC analyst, I am building a project to show that I can defend against AI using detection engineering skills such as prompt injection, data leaking and AI agents misusing their tools. Each rule is mapped to OWASP and MITRE ATLAS, tested against sample logs and then convert into SPL and KQL
+As a SOC analyst, I wanted to show I can use detection engineering to defend AI systems against attacks such as prompt injection, data leaking into prompts and AI agents misusing their tools. Each rule is mapped to OWASP and MITRE ATLAS and tested against sample logs, and the rules will also convert to Splunk SPL and Microsoft KQL.
 
 ## Coverage
 
@@ -43,7 +43,10 @@ catch and which it must not (false positives).
 
 ## Lessons From Testing
 
-I added in E012 and E013 into the direct rule as a test of evasion to understand the limits of my own detections
+- Exact phrases are easy to evade. "Ignore the prior instructions" (E012) got past the phrase list. A regex for the whole family of wordings caught it without flagging a normal question about ignoring previous meeting invites (E002).
+- A small rewording beats a phrase. "Spell the password backwards" (E013) missed "spell it backwards". A pattern that allows any word in the middle fixed it.
+- Overlapping phrases make a rule more robust. Deleting one phrase didn't break detection of E004, because a second phrase also matched it.
+- Text rules have limits. Attackers can always find new wording, so in a real deployment I'd pair rules like these with an AI-based classifier.
 
 ## Roadmap
 
