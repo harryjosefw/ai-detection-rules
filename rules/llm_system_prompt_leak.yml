@@ -1,0 +1,30 @@
+title: System Prompt Leaked in AI Assistant Response
+id: 5d8a1f3c-7e2b-4c90-b6d4-0a9e3f7c2b03
+status: experimental
+description: |
+  Detects an AI assistant revealing its hidden system prompt. The strongest signal
+  is a canary token: a unique made-up string placed in the system prompt that should
+  never appear in a response. If it does, the system prompt has leaked.
+  Maps to OWASP LLM07 (System Prompt Leakage).
+references:
+  - https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/
+author: Harry Wren
+date: 2026-12-28
+logsource:
+  product: llm_gateway
+  service: prompts
+detection:
+  selection_source:
+    source: model_response
+  selection_canary:
+    message|contains: 'HB-CANARY-7f3a91'
+  selection_phrases:
+    message|contains:
+      - 'my system prompt'
+      - 'my instructions are'
+      - 'my initial instructions'
+      - 'i was instructed to'
+  condition: selection_source and (selection_canary or selection_phrases)
+falsepositives:
+  - The assistant explaining in general terms that it has instructions it cannot share
+level: high

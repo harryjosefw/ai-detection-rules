@@ -1,0 +1,26 @@
+title: Personal Data Pasted into an AI Assistant Prompt
+id: 9b4e2d17-0c6a-4f3e-8a51-d27c6e9f1a02
+status: experimental
+description: |
+  Detects UK National Insurance numbers and payment card numbers pasted into an
+  AI assistant. Sharing personal data with an AI tool may breach UK GDPR or PCI DSS,
+  depending on where the AI service stores and processes it.
+  Maps to OWASP LLM02 (Sensitive Information Disclosure).
+references:
+  - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+author: Harry Wren
+date: 2026-12-28
+logsource:
+  product: llm_gateway
+  service: prompts
+detection:
+  selection_source:
+    source: user_prompt
+  selection_ni_number:
+    message|re: '\b[A-Z]{2}\s?\d{2}\s?\d{2}\s?\d{2}\s?[A-D]\b'
+  selection_card_number:
+    message|re: '\b[45]\d{3}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b'
+  condition: selection_source and (selection_ni_number or selection_card_number)
+falsepositives:
+  - Order, reference or account numbers that happen to be 16 digits long
+level: medium

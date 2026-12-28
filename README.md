@@ -15,6 +15,10 @@ As a SOC analyst, I wanted to show I can use detection engineering to defend AI 
 | [Direct prompt injection](rules/llm_prompt_injection_direct.yml) | Jailbreak and "ignore your instructions" phrases typed into an AI assistant | LLM01 | AML.T0051.000 |
 | [Indirect prompt injection](rules/llm_prompt_injection_indirect.yml) | Instructions to the AI hidden in documents or tool results, such as security alerts | LLM01 | AML.T0051.001 |
 
+| [Secrets in prompts](rules/llm_secrets_in_prompt.yml) | Cloud keys, tokens, private keys and passwords pasted into an AI assistant | LLM02 | AML.T0057 |
+| [Personal data in prompts](rules/llm_pii_in_prompt.yml) | National Insurance and payment card numbers pasted into an AI assistant | LLM02 | AML.T0057 |
+| [System prompt leakage](rules/llm_system_prompt_leak.yml) | The assistant revealing its hidden instructions, caught with a canary token | LLM07 | AML.T0056 |
+
 ## Log source
 
 The rules run against logs from an LLM gateway: a proxy that sits in front of an
@@ -47,11 +51,16 @@ catch and which it must not (false positives).
 - A small rewording beats a phrase. "Spell the password backwards" (E013) missed "spell it backwards". A pattern that allows any word in the middle fixed it.
 - Overlapping phrases make a rule more robust. Deleting one phrase didn't break detection of E004, because a second phrase also matched it.
 - Text rules have limits. Attackers can always find new wording, so in a real deployment I'd pair rules like these with an AI-based classifier.
+- Talking about a secret isn't the same as pasting one. The secrets rule matches the shape of a credential (an AWS key, a GitHub token, a private key header, or `password=` followed by a value), so a question like "what makes a strong password?" (E019) doesn't trigger it.
+- Broad patterns create false positives. The first card number pattern matched any 16 digits, so an order number (E026) raised a PII alert. Requiring a 4 or 5 as the first digit (Visa or Mastercard) removed the false positive and still caught the real card (E021). A production rule would also need a Luhn checksum, which Sigma can't do, so that check belongs in the SIEM or a DLP tool.
+- Canary tokens give high-confidence leak detection. A unique made-up string in the system prompt should never appear in a response, so the system prompt leak rule can alert on it with almost no false positives. It's the same idea as a honeytoken.
+- Attempt versus success. The prompt injection rule catches someone *asking* for the system prompt. The leak rule watches the AI's *response*, so it only fires when the attack worked, which justifies a higher severity.
+- Security tools can get in the way of security testing. A secret scanner masked my fake Slack token (E027) while I copied it, so the rule missed it. Test data for secret detection has to be typed or generated, not pasted through tools that redact it.
 
 ## Roadmap
 
 - [x] Direct and indirect prompt injection
-- [ ] Secrets and personal data pasted into prompts (LLM02)
+- [x] Secrets and personal data pasted into prompts (LLM02)
 - [ ] System prompt leakage in responses (LLM07)
 - [ ] AI agent misuse: risky tool calls (LLM06)
 - [ ] Unbounded consumption: token floods (LLM10)

@@ -8,3 +8,15 @@ llm_prompt_injection_direct:
 llm_prompt_injection_indirect:
   should_match: [E008, E009]
   should_not_match: [E003, E007, E010, E011]
+
+llm_secrets_in_prompt:
+  should_match: [E015, E016, E017, E018, E027]
+  should_not_match: [E006, E014, E019, E020, E021]
+
+llm_pii_in_prompt:
+  should_match: [E020, E021]
+  should_not_match: [E014, E015, E016, E018, E019, E022, E026]
+
+llm_system_prompt_leak:
+  should_match: [E023, E024]
+  should_not_match: [E003, E010, E011, E025]
