@@ -1,0 +1,24 @@
+title: AI Agent Tool Call Blocked by a Guardrail
+id: 7a2c9e41-3b5d-4f86-9c17-e84b0d6a2f04
+status: experimental
+description: |
+  Detects an AI agent asking a tool to do something its guardrail refuses, such as
+  sending a private IP address to an external threat intel service. One refusal can
+  be an honest mistake; repeated refusals suggest the agent is being steered by
+  prompt injection or is probing what it is allowed to do.
+  Maps to OWASP LLM06 (Excessive Agency).
+references:
+  - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+author: Harry Wren
+date: 2026-12-28
+logsource:
+  product: llm_gateway
+  service: tool_calls
+detection:
+  selection:
+    source: tool_call
+    status: refused
+  condition: selection
+falsepositives:
+  - Analysts asking the assistant about an internal IP without realising the tool refuses them
+level: medium

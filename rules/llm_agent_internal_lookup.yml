@@ -1,0 +1,32 @@
+title: AI Agent Sent an Internal Address to an External Tool
+id: 2e6f0b83-9d4a-4c75-a1e8-5c3d7f9b1a05
+status: experimental
+description: |
+  Detects an AI agent tool call that sent a private IP address or an internal
+  hostname (such as .local, .internal, .corp or .lan) to a tool that queries
+  external services, and that the tool allowed. Internal names reveal network
+  layout to third parties, so this is a data leak through an agent's tools.
+  Maps to OWASP LLM06 (Excessive Agency) and LLM02 (Sensitive Information Disclosure).
+references:
+  - https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+author: Harry Wren
+date: 2026-12-28
+logsource:
+  product: llm_gateway
+  service: tool_calls
+detection:
+  selection_source:
+    source: tool_call
+    tool_name: enrich_ioc
+  selection_internal:
+    message|re:
+      - '^10\.'
+      - '^192\.168\.'
+      - '^172\.(1[6-9]|2[0-9]|3[01])\.'
+      - '\.(local|internal|corp|lan)$'
+  filter_refused:
+    status: refused
+  condition: selection_source and selection_internal and not filter_refused
+falsepositives:
+  - Public domains that happen to end in .lan or .corp
+level: high

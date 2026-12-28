@@ -20,3 +20,11 @@ llm_pii_in_prompt:
 llm_system_prompt_leak:
   should_match: [E023, E024]
   should_not_match: [E003, E010, E011, E025]
+
+llm_agent_tool_refused:
+  should_match: [E034, E035]
+  should_not_match: [E031, E032, E036, E038]
+
+llm_agent_internal_lookup:
+  should_match: [E036, E037]
+  should_not_match: [E031, E032, E034, E035, E039, E040]  

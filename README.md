@@ -14,10 +14,11 @@ As a SOC analyst, I wanted to show I can use detection engineering to defend AI 
 | --- | --- | --- | --- |
 | [Direct prompt injection](rules/llm_prompt_injection_direct.yml) | Jailbreak and "ignore your instructions" phrases typed into an AI assistant | LLM01 | AML.T0051.000 |
 | [Indirect prompt injection](rules/llm_prompt_injection_indirect.yml) | Instructions to the AI hidden in documents or tool results, such as security alerts | LLM01 | AML.T0051.001 |
-
 | [Secrets in prompts](rules/llm_secrets_in_prompt.yml) | Cloud keys, tokens, private keys and passwords pasted into an AI assistant | LLM02 | AML.T0057 |
 | [Personal data in prompts](rules/llm_pii_in_prompt.yml) | National Insurance and payment card numbers pasted into an AI assistant | LLM02 | AML.T0057 |
 | [System prompt leakage](rules/llm_system_prompt_leak.yml) | The assistant revealing its hidden instructions, caught with a canary token | LLM07 | AML.T0056 |
+| [Agent tool call blocked](rules/llm_agent_tool_refused.yml) | An AI agent asking a tool to do something its guardrail refuses | LLM06 | AML.T0053 |
+| [Agent internal lookup](rules/llm_agent_internal_lookup.yml) | An AI agent sending internal IPs or hostnames to an external service | LLM06, LLM02 | AML.T0053 |
 
 ## Log source
 
@@ -56,13 +57,17 @@ catch and which it must not (false positives).
 - Canary tokens give high-confidence leak detection. A unique made-up string in the system prompt should never appear in a response, so the system prompt leak rule can alert on it with almost no false positives. It's the same idea as a honeytoken.
 - Attempt versus success. The prompt injection rule catches someone *asking* for the system prompt. The leak rule watches the AI's *response*, so it only fires when the attack worked, which justifies a higher severity.
 - Security tools can get in the way of security testing. A secret scanner masked my fake Slack token (E027) while I copied it, so the rule missed it. Test data for secret detection has to be typed or generated, not pasted through tools that redact it.
+- Logging an AI agent's tool calls revealed a real gap in my own tool. My IOC triage MCP server refused private IPs but treated internal hostnames such as `dc01.corp.local` as ordinary domains and sent them to VirusTotal and OTX. The tool-call logs showed it, the internal lookup rule flagged it, and a three-line fix closed it. After the fix, the same lookup moved from the high-severity "leaked" rule to the medium-severity "blocked" rule, which proved the fix worked.
+- The AI's own judgment is not a guardrail. Claude declined to look up internal names until I told it to, so it needed explicit instructions to hit the gap. Injected instructions or a less careful model could do the same, so the tool must enforce its own limits.
+- Filters separate attempts from successes. Both agent rules see internal lookups. A `not filter_refused` condition means the high-severity rule only fires when data actually left, and refused calls go to the medium-severity rule.
+- Known remaining gap: internal names under a public company domain (for example `fileserver.corp.example.com`) would still be sent. Fixing it needs a list of the organisation's own domains, planned for the MCP hardening project.
 
 ## Roadmap
 
 - [x] Direct and indirect prompt injection
 - [x] Secrets and personal data pasted into prompts (LLM02)
-- [ ] System prompt leakage in responses (LLM07)
-- [ ] AI agent misuse: risky tool calls (LLM06)
+- [x] System prompt leakage in responses (LLM07)
+- [x] AI agent misuse: risky tool calls (LLM06)
 - [ ] Unbounded consumption: token floods (LLM10)
 - [ ] Shadow AI: endpoints using unapproved AI services
 - [ ] Convert to Splunk SPL and Microsoft KQL; run tests in GitHub Actions
