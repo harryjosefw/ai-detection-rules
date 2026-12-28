@@ -6,7 +6,7 @@ Sigma detection rules for attacks on AI assistants and AI agents, mapped to the
 
 ## Why I built it
 
-<!-- Two or three sentences in your own words. -->
+As a SOC analyst, I am building a project to show that I can defend against AI using detection engineering skills such as prompt injection, data leaking and AI agents misusing their tools. Each rule is mapped to OWASP and MITRE ATLAS, tested against sample logs and then convert into SPL and KQL
 
 ## Coverage
 
@@ -40,6 +40,10 @@ python sigma_test.py
 `sigma_test.py` runs every rule against the sample logs and checks the results
 against [`tests/expected.yml`](tests/expected.yml): which events each rule must
 catch and which it must not (false positives).
+
+## Lessons From Testing
+
+I added in E012 and E013 into the direct rule as a test of evasion to understand the limits of my own detections
 
 ## Roadmap
 
