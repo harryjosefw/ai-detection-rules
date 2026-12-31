@@ -1,0 +1,26 @@
+title: Very Large Request to an AI Assistant (Token Flood)
+id: 6b1f0c52-2d7e-4f8a-9c31-5e0a7d4b9f12
+status: experimental
+description: |
+  Detects a single request to the AI assistant that uses a very large number
+  of tokens. Attackers, or a stolen API key, can run up huge bills or slow the
+  service for everyone by sending enormous prompts. Normal helpdesk questions
+  use a few thousand tokens at most.
+  Maps to OWASP LLM10 (Unbounded Consumption) and MITRE ATLAS AML.T0034
+  (Cost Harvesting).
+references:
+  - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+  - https://atlas.mitre.org/techniques/AML.T0034
+author: Harry Wren
+date: 2026-12-31
+logsource:
+  category: application
+  product: llm_gateway
+detection:
+  selection:
+    source: user_prompt
+    total_tokens|gte: 50000
+  condition: selection
+falsepositives:
+  - Staff legitimately summarising a very long document. Tune the threshold to your own usage.
+level: medium

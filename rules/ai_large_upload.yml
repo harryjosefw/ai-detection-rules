@@ -1,0 +1,26 @@
+title: Large Upload to an Unapproved AI Service
+id: 9a3d5e18-7c2b-4b61-8f04-2e6d1a8c7b59
+status: experimental
+description: |
+  Detects a large upload (over 1 MB) to a public AI service the organisation
+  has not approved. That size usually means a file or a big block of data was
+  pasted or attached, which could be sensitive company information leaving
+  the network. Maps to OWASP LLM02 (Sensitive Information Disclosure) and
+  MITRE ATT&CK T1567 (Exfiltration Over Web Service).
+references:
+  - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+  - https://attack.mitre.org/techniques/T1567/
+author: Harry Wren
+date: 2026-12-31
+logsource:
+  category: proxy
+detection:
+  selection_ai:
+    cs-host|re: '(^|\.)(chatgpt\.com|openai\.com|claude\.ai|gemini\.google\.com|deepseek\.com|perplexity\.ai|mistral.ai)$'
+  selection_upload:
+    cs-method: POST
+    cs-bytes|gte: 1000000
+  condition: selection_ai and selection_upload
+falsepositives:
+  - Approved research use of a public AI service with large files.
+level: medium

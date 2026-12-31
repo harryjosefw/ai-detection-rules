@@ -19,6 +19,9 @@ As a SOC analyst, I wanted to show I can use detection engineering to defend AI 
 | [System prompt leakage](rules/llm_system_prompt_leak.yml) | The assistant revealing its hidden instructions, caught with a canary token | LLM07 | AML.T0056 |
 | [Agent tool call blocked](rules/llm_agent_tool_refused.yml) | An AI agent asking a tool to do something its guardrail refuses | LLM06 | AML.T0053 |
 | [Agent internal lookup](rules/llm_agent_internal_lookup.yml) | An AI agent sending internal IPs or hostnames to an external service | LLM06, LLM02 | AML.T0053 |
+| [Token flood](rules/llm_token_flood.yml) | A single prompt using 50,000 tokens or more, to run up costs or slow the service | LLM10 | AML.T0034 |
+| [Unapproved AI service](rules/ai_shadow_service.yml) | Company devices connecting to public AI tools that aren't approved (shadow AI) | LLM02 | — |
+| [Large upload to AI](rules/ai_large_upload.yml) | A POST of 1 MB or more to an unapproved AI service, suggesting a file or data was uploaded | LLM02 | ATT&CK T1567 |
 
 ## Log source
 
@@ -61,6 +64,10 @@ catch and which it must not (false positives).
 - The AI's own judgment is not a guardrail. Claude declined to look up internal names until I told it to, so it needed explicit instructions to hit the gap. Injected instructions or a less careful model could do the same, so the tool must enforce its own limits.
 - Filters separate attempts from successes. Both agent rules see internal lookups. A `not filter_refused` condition means the high-severity rule only fires when data actually left, and refused calls go to the medium-severity rule.
 - Known remaining gap: internal names under a public company domain (for example `fileserver.corp.example.com`) would still be sent. Fixing it needs a list of the organisation's own domains, planned for the MCP hardening project.
+- Anchor domain patterns. "Ends with openai.com" also matched `learnopenai.com`, a tutorial blog. Switching to a plain regex didn't help either, because it matches anywhere in the name. Anchoring the pattern with `(^|\.)` and `$` so it only matches the real domain or its subdomains fixed it without losing any real AI sites.
+- Test thresholds at the boundary. The token flood tests include 49,999 tokens (no alert) and exactly 50,000 (alert), so an off-by-one mistake in the rule would show up straight away.
+- Severity should match the risk. Visiting an unapproved AI site is a policy issue, so that rule is low severity. A large upload to the same site could be data leaving the company, so it's medium.
+- Every rule change gets a test. When I added Mistral to the shadow AI rules, I added a Mistral upload event too, to prove both rules catch it.
 
 ## Roadmap
 
@@ -68,6 +75,6 @@ catch and which it must not (false positives).
 - [x] Secrets and personal data pasted into prompts (LLM02)
 - [x] System prompt leakage in responses (LLM07)
 - [x] AI agent misuse: risky tool calls (LLM06)
-- [ ] Unbounded consumption: token floods (LLM10)
+- [x] Unbounded consumption: token floods (LLM10)
 - [ ] Shadow AI: endpoints using unapproved AI services
 - [ ] Convert to Splunk SPL and Microsoft KQL; run tests in GitHub Actions

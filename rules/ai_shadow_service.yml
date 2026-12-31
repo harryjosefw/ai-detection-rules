@@ -1,0 +1,22 @@
+title: Connection to an Unapproved AI Service
+id: 0e4c8a71-93b5-4d2f-8a6e-1c7f2b9d5e34
+status: experimental
+description: |
+  Detects web traffic from company devices to public AI services that the
+  organisation has not approved ("shadow AI"). Staff may paste internal data
+  into these tools, and the company has no contract or logging for them.
+  Approved services (here, Microsoft Copilot and the internal AI gateway) are
+  not in the list. Maps to OWASP LLM02 (Sensitive Information Disclosure).
+references:
+  - https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+author: Harry Wren
+date: 2026-12-31
+logsource:
+  category: proxy
+detection:
+  selection:
+        cs-host|re: '(^|\.)(chatgpt\.com|openai\.com|claude\.ai|gemini\.google\.com|deepseek\.com|perplexity\.ai|mistral\.ai)$'
+  condition: selection
+falsepositives:
+  - Teams with an approved exception. Add them to a filter rather than deleting the rule.
+level: low

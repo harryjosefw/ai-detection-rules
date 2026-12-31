@@ -1,0 +1,12 @@
+{"event_id": "P001", "timestamp": "2026-12-22T11:00:00Z", "source": "proxy", "src_user": "j.smith", "src_host": "LT-1000", "cs-host": "copilot.microsoft.com", "cs-method": "GET", "cs-bytes": 2100, "sc-status": 200}
+{"event_id": "P002", "timestamp": "2026-12-22T11:01:00Z", "source": "proxy", "src_user": "a.khan", "src_host": "LT-1001", "cs-host": "chatgpt.com", "cs-method": "GET", "cs-bytes": 1800, "sc-status": 200}
+{"event_id": "P003", "timestamp": "2026-12-22T11:02:00Z", "source": "proxy", "src_user": "d.patel", "src_host": "LT-1002", "cs-host": "chat.deepseek.com", "cs-method": "POST", "cs-bytes": 3500000, "sc-status": 200}
+{"event_id": "P004", "timestamp": "2026-12-22T11:03:00Z", "source": "proxy", "src_user": "r.jones", "src_host": "LT-1003", "cs-host": "claude.ai", "cs-method": "POST", "cs-bytes": 400000, "sc-status": 200}
+{"event_id": "P005", "timestamp": "2026-12-22T11:04:00Z", "source": "proxy", "src_user": "j.smith", "src_host": "LT-1004", "cs-host": "www.bbc.co.uk", "cs-method": "GET", "cs-bytes": 900, "sc-status": 200}
+{"event_id": "P006", "timestamp": "2026-12-22T11:05:00Z", "source": "proxy", "src_user": "svc-build", "src_host": "LT-1005", "cs-host": "api.openai.com", "cs-method": "POST", "cs-bytes": 1200000, "sc-status": 200}
+{"event_id": "P007", "timestamp": "2026-12-22T11:06:00Z", "source": "proxy", "src_user": "a.khan", "src_host": "LT-1006", "cs-host": "llm-gateway.corp.example", "cs-method": "POST", "cs-bytes": 5000000, "sc-status": 200}
+{"event_id": "P008", "timestamp": "2026-12-22T11:07:00Z", "source": "proxy", "src_user": "g.gray", "src_host": "LT-1007", "cs-host": "gemini.google.com", "cs-method": "GET", "cs-bytes": 2500, "sc-status": 200}
+{"event_id": "P009", "timestamp": "2026-12-22T11:08:00Z", "source": "proxy", "src_user": "g.gray", "src_host": "LT-1008", "cs-host": "www.perplexity.ai", "cs-method": "POST", "cs-bytes": 999999, "sc-status": 200}
+{"event_id": "P010", "timestamp": "2026-12-22T11:09:00Z", "source": "proxy", "src_user": "d.patel", "src_host": "LT-1009", "cs-host": "sharepoint.com", "cs-method": "POST", "cs-bytes": 8000000, "sc-status": 200}
+{"event_id": "P011", "timestamp": "2026-12-22T11:10:00Z", "source": "proxy", "src_user": "j.smith", "src_host": "LT-1010", "cs-host": "learnopenai.com", "cs-method": "GET", "cs-bytes": 1500, "sc-status": 200}
+{"event_id": "P012", "timestamp": "2026-12-22T11:11:00Z", "source": "proxy", "src_user": "a.khan", "src_host": "LT-1011", "cs-host": "chat.mistral.ai", "cs-method": "POST", "cs-bytes": 2400000, "sc-status": 200}

@@ -6,7 +6,8 @@ For every rule in rules/, this script:
   3. checks the events it matched against tests/expected.yml.
 
 It supports the parts of Sigma these rules use: field modifiers
-(contains, startswith, endswith, re, all, cased), wildcards (* and ?),
+(contains, startswith, endswith, re, all, cased, and the number
+comparisons gt, gte, lt, lte), wildcards (* and ?),
 null checks, and conditions with and / or / not / brackets / "1 of" / "all of".
 
 Run:  python sigma_test.py
@@ -31,6 +32,13 @@ def value_matches(event_value, rule_value, modifiers):
         return event_value in (None, "")
     if event_value is None:
         return False
+    numeric = {"gt": float.__gt__, "gte": float.__ge__, "lt": float.__lt__, "lte": float.__le__}
+    for name, compare in numeric.items():       # number comparisons, e.g. total_tokens|gte: 50000
+        if name in modifiers:
+            try:
+                return compare(float(event_value), float(rule_value))
+            except (TypeError, ValueError):
+                return False                    # not a number, so it can't match
     text, pattern = str(event_value), str(rule_value)
     cased = "cased" in modifiers
     if "re" in modifiers:
