@@ -1,5 +1,9 @@
 # AI Threat Detection Rules
 
+## Tests
+
+![Tests](https://github.com/harryjosefw/ai-detection-rules/actions/workflows/test-rules.yml/badge.svg)
+
 Sigma detection rules for attacks on AI assistants and AI agents, mapped to the
 [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) and
 [MITRE ATLAS](https://atlas.mitre.org/), with sample logs and automated tests.
@@ -37,6 +41,10 @@ response. Each event is one JSON line:
 | `user`, `app`, `timestamp` | Who, which assistant, and when |
 
 Sample events (all made up) are in [`logs/`](logs/).
+
+## SIEM Queries
+
+Every rule is converted to Splunk SPL and Microsoft KQL in the queries folder, and the tests and conversions run automatically on every push
 
 ## Testing
 
