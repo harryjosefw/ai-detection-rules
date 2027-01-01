@@ -1,0 +1,11 @@
+``` AI Agent Sent an Internal Address to an External Tool ```
+source="tool_call" tool_name="enrich_ioc"
+| rex field=message "(?<messageMatch>^10\\.)"
+| eval messageCondition=if(isnotnull(messageMatch), "true", "false")
+| rex field=message "(?<messageMatch2>^192\\.168\\.)"
+| eval messageCondition2=if(isnotnull(messageMatch2), "true", "false")
+| rex field=message "(?<messageMatch3>^172\\.(1[6-9]|2[0-9]|3[01])\\.)"
+| eval messageCondition3=if(isnotnull(messageMatch3), "true", "false")
+| rex field=message "(?<messageMatch4>\\.(local|internal|corp|lan)$)"
+| eval messageCondition4=if(isnotnull(messageMatch4), "true", "false")
+| search messageCondition="true" OR messageCondition2="true" OR messageCondition3="true" OR messageCondition4="true" NOT status="refused"

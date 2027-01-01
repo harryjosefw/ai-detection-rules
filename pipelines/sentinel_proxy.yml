@@ -1,0 +1,21 @@
+name: Proxy logs in Microsoft Sentinel (CommonSecurityLog)
+priority: 20
+transformations:
+  - id: proxy_table
+    type: set_state
+    key: query_table
+    val: CommonSecurityLog
+    rule_conditions:
+      - type: logsource
+        category: proxy
+  - id: proxy_fields
+    type: field_name_mapping
+    mapping:
+      cs-host: DestinationHostName
+      cs-method: RequestMethod
+      cs-bytes: SentBytes
+      src_user: SourceUserName
+      src_host: SourceHostName
+    rule_conditions:
+      - type: logsource
+        category: proxy

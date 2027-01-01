@@ -1,0 +1,3 @@
+``` Connection to an Unapproved AI Service ```
+*
+| regex cs-host="(^|\\.)(chatgpt\\.com|openai\\.com|claude\\.ai|gemini\\.google\\.com|deepseek\\.com|perplexity\\.ai|mistral\\.ai)$"

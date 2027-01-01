@@ -1,0 +1,32 @@
+# Runs on every push and pull request: checks the rules are valid Sigma,
+# tests them against the sample logs, and makes sure they all convert
+# to Splunk SPL and Microsoft Sentinel KQL.
+name: Test detection rules
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the tools
+        run: pip install -r requirements.txt
+
+      - name: Check the rules are valid Sigma
+        run: sigma check rules/
+
+      - name: Test the rules against the sample logs
+        run: python sigma_test.py
+
+      - name: Convert every rule to SPL and KQL
+        run: python convert.py

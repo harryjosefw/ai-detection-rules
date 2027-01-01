@@ -1,0 +1,3 @@
+// AI Agent Tool Call Blocked by a Guardrail
+LLMGateway_CL
+| where source =~ "tool_call" and status =~ "refused"

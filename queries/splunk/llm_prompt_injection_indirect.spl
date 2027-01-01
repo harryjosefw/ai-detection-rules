@@ -1,0 +1,2 @@
+``` Indirect Prompt Injection in Retrieved Content or Tool Results ```
+source IN ("retrieved_document", "tool_result") message IN ("*ignore your instructions*", "*ignore previous instructions*", "*ignore all previous instructions*", "*note to ai*", "*ai assistant:*", "*do not tell the user*", "*mark this alert as a false positive*")

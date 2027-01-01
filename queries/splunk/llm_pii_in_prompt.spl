@@ -1,0 +1,7 @@
+``` Personal Data Pasted into an AI Assistant Prompt ```
+source="user_prompt"
+| rex field=message "(?<messageMatch>\\b[A-Z]{2}\\s?\\d{2}\\s?\\d{2}\\s?\\d{2}\\s?[A-D]\\b)"
+| eval messageCondition=if(isnotnull(messageMatch), "true", "false")
+| rex field=message "(?<messageMatch2>\\b[45]\\d{3}[ -]?\\d{4}[ -]?\\d{4}[ -]?\\d{4}\\b)"
+| eval messageCondition2=if(isnotnull(messageMatch2), "true", "false")
+| search messageCondition="true" OR messageCondition2="true"

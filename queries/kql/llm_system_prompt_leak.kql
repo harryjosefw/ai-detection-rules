@@ -1,0 +1,3 @@
+// System Prompt Leaked in AI Assistant Response
+LLMGateway_CL
+| where source =~ "model_response" and (message contains "HB-CANARY-7f3a91" or (message contains "my system prompt" or message contains "my instructions are" or message contains "my initial instructions" or message contains "i was instructed to"))

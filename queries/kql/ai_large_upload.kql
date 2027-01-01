@@ -1,0 +1,3 @@
+// Large Upload to an Unapproved AI Service
+CommonSecurityLog
+| where DestinationHostName matches regex "(^|\\.)(chatgpt\\.com|openai\\.com|claude\\.ai|gemini\\.google\\.com|deepseek\\.com|perplexity\\.ai|mistral.ai)$" and (RequestMethod =~ "POST" and SentBytes >= 1000000)

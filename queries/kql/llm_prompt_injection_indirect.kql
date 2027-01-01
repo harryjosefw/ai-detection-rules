@@ -1,0 +1,3 @@
+// Indirect Prompt Injection in Retrieved Content or Tool Results
+LLMGateway_CL
+| where (source in~ ("retrieved_document", "tool_result")) and (message contains "ignore your instructions" or message contains "ignore previous instructions" or message contains "ignore all previous instructions" or message contains "note to ai" or message contains "ai assistant:" or message contains "do not tell the user" or message contains "mark this alert as a false positive")

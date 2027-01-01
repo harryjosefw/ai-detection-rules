@@ -1,0 +1,2 @@
+``` System Prompt Leaked in AI Assistant Response ```
+source="model_response" message="*HB-CANARY-7f3a91*" OR message IN ("*my system prompt*", "*my instructions are*", "*my initial instructions*", "*i was instructed to*")

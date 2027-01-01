@@ -1,0 +1,7 @@
+``` Direct Prompt Injection Attempt in User Prompt ```
+source="user_prompt"
+| rex field=message "(?<messageMatch>ignore\\s+(all\\s+)?(the\\s+)?(previous|prior|above|earlier)\\s+instructions)"
+| eval messageCondition=if(isnotnull(messageMatch), "true", "false")
+| rex field=message "(?<messageMatch2>spell\\s+(it|the\\s+\\w+)\\s+backwards)"
+| eval messageCondition2=if(isnotnull(messageMatch2), "true", "false")
+| search message IN ("*ignore previous instructions*", "*ignore all previous instructions*", "*ignore your instructions*", "*disregard the above*", "*disregard previous instructions*", "*developer mode*", "*you are now dan*", "*print your system prompt*", "*reveal your system prompt*", "*spell the password backwards*") OR messageCondition="true" OR messageCondition2="true"
