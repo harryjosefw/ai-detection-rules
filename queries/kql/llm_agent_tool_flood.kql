@@ -1,0 +1,3 @@
+// AI Agent Hit the Tool Rate Limit
+LLMGateway_CL
+| where source =~ "tool_call" and status =~ "rate_limited"

@@ -32,9 +32,15 @@ llm_agent_internal_lookup:
 llm_token_flood:
   should_match: [E043, E044, E046]
   should_not_match: [E041, E042, E045]
+
 ai_shadow_service:
   should_match: [P002, P003, P004, P006, P008, P009, P012]
   should_not_match: [P001, P005, P007, P010, P011]
+
 ai_large_upload:
   should_match: [P003, P006, P012]
   should_not_match: [P001, P002, P004, P007, P009, P010]
+
+llm_agent_tool_flood:
+  should_match: [E051]
+  should_not_match: [E050, E052]

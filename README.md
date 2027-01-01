@@ -35,6 +35,7 @@ rule flagged it, and a three-line fix closed it.
 | [Token flood](rules/llm_token_flood.yml) | A single prompt using 50,000 tokens or more, to run up costs or slow the service | LLM10 | AML.T0034 |
 | [Unapproved AI service](rules/ai_shadow_service.yml) | Company devices connecting to public AI tools that aren't approved (shadow AI) | LLM02 | — |
 | [Large upload to AI](rules/ai_large_upload.yml) | A POST of 1 MB or more to an unapproved AI service, suggesting a file or data was uploaded | LLM02 | ATT&CK T1567 |
+| [Agent tool flood](rules/llm_agent_tool_flood.yml) | An AI agent making too many tool calls in a minute, so the server's rate limit refuses it | LLM10 | AML.T0034 |
 
 ## Example: from Sigma to SIEM
 

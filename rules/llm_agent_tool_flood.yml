@@ -1,0 +1,26 @@
+title: AI Agent Hit the Tool Rate Limit
+id: 6f1c2a7e-3b8d-4e51-9a0c-2d7f8e4b1c93
+status: experimental
+description: |
+  An AI agent made more tool calls than the MCP server's rate limit allows
+  (10 lookups a minute). This can mean a runaway agent loop, or injected
+  instructions telling the agent to look up many indicators, which burns
+  API quota and may be an attempt to exfiltrate data through lookups.
+  Maps to OWASP LLM10 (Unbounded Consumption) and MITRE ATLAS AML.T0034
+  (Cost Harvesting).
+references:
+  - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+  - https://atlas.mitre.org/techniques/AML.T0034
+author: Harry Wren
+date: 2027-01-03
+logsource:
+  product: llm_gateway
+  service: tool_calls
+detection:
+  selection:
+    source: tool_call
+    status: rate_limited
+  condition: selection
+falsepositives:
+  - An analyst genuinely triaging an alert with more than 20 indicators in a minute
+level: medium
