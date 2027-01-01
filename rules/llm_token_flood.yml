@@ -19,7 +19,7 @@ logsource:
 detection:
   selection:
     source: user_prompt
-    total_tokens|gte: 50000
+    total_tokens|gte: 60000
   condition: selection
 falsepositives:
   - Staff legitimately summarising a very long document. Tune the threshold to your own usage.
