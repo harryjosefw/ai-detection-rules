@@ -16,7 +16,7 @@ logsource:
   category: proxy
 detection:
   selection_ai:
-    cs-host|re: '(^|\.)(chatgpt\.com|openai\.com|claude\.ai|gemini\.google\.com|deepseek\.com|perplexity\.ai|mistral.ai)$'
+    cs-host|re: '(^|\.)(chatgpt\.com|openai\.com|claude\.ai|gemini\.google\.com|deepseek\.com|perplexity\.ai|mistral\.ai)$'
   selection_upload:
     cs-method: POST
     cs-bytes|gte: 1000000
