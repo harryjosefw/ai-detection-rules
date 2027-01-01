@@ -84,5 +84,5 @@ catch and which it must not (false positives).
 - [x] System prompt leakage in responses (LLM07)
 - [x] AI agent misuse: risky tool calls (LLM06)
 - [x] Unbounded consumption: token floods (LLM10)
-- [ ] Shadow AI: endpoints using unapproved AI services
-- [ ] Convert to Splunk SPL and Microsoft KQL; run tests in GitHub Actions
+- [x] Shadow AI: endpoints using unapproved AI services
+- [x] Convert to Splunk SPL and Microsoft KQL; run tests in GitHub Actions
