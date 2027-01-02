@@ -3,5 +3,5 @@ PyYAML
 # (the Microsoft KQL backend needs pySigma 1.5.x)
 pySigma==1.5.1
 sigma-cli==3.1.0
-pySigma-backend-splunk==2.1.0
+pySigma-backend-splunk==3.3.0
 pySigma-backend-kusto==1.0.1
